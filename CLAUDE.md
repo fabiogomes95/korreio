@@ -32,18 +32,13 @@ ou SSH (Kindle com jailbreak). Serve para qualquer pessoa: nada desta máquina f
 - `QMainWindow` com decoração do KWin. `QMessageBox` só para conflito real; aviso simples vai na `NoticeBar`.
 - Mudou o visual: confira com `./run.sh --mock` (também `vazio` e `enviando`).
 
-> As regras de UI web do `CLAUDE.md` global (Tailwind, `lucide-react`) não se aplicam aqui. O espírito
-> continua: produto real, destaque por exceção.
-
 ## Não fazer
 - Escrever no `metadata.db` do Calibre. Alterar/apagar o arquivo original. Usar cor
   ou fonte fora dos tokens. Aplicar sugestão da busca sem o usuário aceitar. `QMessageBox` pra aviso trivial.
-  Adicionar coautoria de IA em commits/PRs/comentários.
 
 ## Rodar
 - `./run.sh`. Ainda não há instalador nem pacote.
 
 ## Versões
-- Toda mudança que quem usa percebe entra em `Não lançado`, no `CHANGELOG.md`, escrita para quem usa.
-- Ao lançar: mover para a versão nova com a data, atualizar os links do fim, subir o número em `pyproject.toml` e `src/korreio/__init__.py`, enviar a tag `vX.Y.Z` e criar o Release com o texto do changelog.
+- O número muda em `pyproject.toml` e `src/korreio/__init__.py`. Não há CI: o Release é criado à mão.
 - Repositório público: nada de IP, senha, caminho pessoal ou livro no Git.
