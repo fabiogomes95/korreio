@@ -41,5 +41,5 @@ ou SSH (Kindle com jailbreak). Serve para qualquer pessoa: nada desta máquina f
 - `./run.sh`. Ainda não há instalador nem pacote.
 
 ## Versões
-- O número muda em `pyproject.toml` e `src/korreio/__init__.py`. Não há CI: o Release é criado à mão.
+- O número muda em `pyproject.toml` e `src/korreio/__init__.py`. O CI só roda os testes: o Release é criado à mão.
 - Repositório público: nada de IP, senha, caminho pessoal ou livro no Git.
