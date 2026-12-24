@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- KOrreio: livro saindo de um envelope, em teal/azul-petróleo -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#15829b"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+  </defs>
+  <!-- livro saindo por cima -->
+  <g>
+    <rect x="44" y="18" width="40" height="40" rx="4" fill="#bfeefa"/>
+    <rect x="44" y="18" width="9" height="40" rx="3" fill="#5fcadd"/>
+    <line x1="60" y1="27" x2="77" y2="27" stroke="#15829b" stroke-width="3" stroke-linecap="round"/>
+    <line x1="60" y1="35" x2="77" y2="35" stroke="#15829b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- corpo do envelope -->
+  <rect x="20" y="50" width="88" height="58" rx="11" fill="url(#g)"/>
+  <!-- aba do envelope -->
+  <path d="M26 58 L64 86 L102 58" fill="none" stroke="#bfeefa" stroke-width="6"
+        stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+/build/
+/dist/
+*.log
+.env*
+# Livros nunca entram no Git
+*.epub
+*.mobi
+*.azw*
+*.pdf

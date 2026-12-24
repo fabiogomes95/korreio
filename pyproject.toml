@@ -1,0 +1,13 @@
+[project]
+name = "korreio"
+version = "0.1.0"
+description = "Prepara e envia livros pro Kindle (KOReader)"
+requires-python = ">=3.11"
+license = "GPL-3.0-only"
+readme = "README.md"
+# UI usa o PySide6 do sistema (pacote pyside6); não listar aqui p/ não
+# instalar via pip. Ferramentas externas: calibre (ebook-meta, ebook-convert,
+# fetch-ebook-metadata, calibredb), ssh.
+
+[tool.korreio]
+app_id = "io.github.fabiogomes95.KOrreio"

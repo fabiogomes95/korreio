@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=KOrreio
+Comment=Prepara e envia livros pro Kindle (KOReader)
+Exec=korreio %F
+Icon=io.github.fabiogomes95.KOrreio
+Terminal=false
+Type=Application
+Categories=Utility;Qt;
+MimeType=application/epub+zip;application/x-mobipocket-ebook;application/vnd.amazon.ebook;application/pdf;
+StartupNotify=true
