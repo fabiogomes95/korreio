@@ -4,6 +4,15 @@ O que mudou em cada versão, da mais nova para a mais antiga. A numeração segu
 
 ## [Não publicado]
 
+### Corrigido
+- A capa sugerida que você escolheu não se perde mais ao pedir outra capa e depois editar um campo.
+- Uma queda de energia ao salvar não apaga mais as configurações.
+- Ilustrador e tradutor de EPUB 3 não entram mais como autor.
+- Dois livros da fila com o mesmo nome, diferentes só nas maiúsculas, não sobrescrevem um ao outro no Kindle.
+- Envio por Wi-Fi que falha no meio não deixa mais um pedaço do arquivo ocupando o Kindle.
+- Conexão interrompida durante a busca é tratada como falta de internet, e não como erro inesperado.
+- `./run.sh livro.epub` encontra o arquivo de qualquer pasta.
+
 ## [0.1.0] - 2026-12-24
 
 Primeira versão, só em código-fonte: ainda não há pacote nem instalador.

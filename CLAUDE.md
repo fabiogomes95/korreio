@@ -37,6 +37,7 @@ ou SSH (Kindle com jailbreak). Serve para qualquer pessoa: nada desta máquina f
   ou fonte fora dos tokens. Aplicar sugestão da busca sem o usuário aceitar. `QMessageBox` pra aviso trivial.
 
 ## Rodar
+- Testes: `python -m unittest`, sem Kindle, Calibre nem internet.
 - `./run.sh`. Ainda não há instalador nem pacote.
 
 ## Versões

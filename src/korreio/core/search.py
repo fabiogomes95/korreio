@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
+from http.client import HTTPException
 from pathlib import Path
 from subprocess import TimeoutExpired
 
@@ -113,7 +114,7 @@ def find(title: str, authors: str, folder: Path) -> Result:
         result = _apple(title, authors)
     except urllib.error.HTTPError:
         result = None                     # limite de uso: tenta a reserva
-    except (OSError, ValueError):
+    except (OSError, ValueError, HTTPException):
         result, offline = None, True
     if result is None:
         try:
@@ -136,7 +137,7 @@ def find(title: str, authors: str, folder: Path) -> Result:
 def download_cover(url: str, target: Path) -> str | None:
     try:
         data = _get(url)
-    except OSError:
+    except (OSError, HTTPException):  # HTTPException: a conexão caiu no meio da resposta
         return None
     if not data:
         return None

@@ -34,7 +34,6 @@ class Config:
     kindle_dir: str = "/mnt/us/books"
     ssh_password: str = "kindle"          # fallback (chave ed25519 é preferida)
     calibre_library: str = field(default_factory=_calibre_library)
-    metadata_lang: str = "pt"
     add_to_calibre: bool = True
     send_to_kindle: bool = True
 
@@ -59,8 +58,10 @@ class Config:
 
     def save(self) -> None:
         CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+        temp = CONFIG_FILE.with_suffix(".tmp")
+        temp.unlink(missing_ok=True)
         # Nasce com 600: a senha nunca fica legível para outros usuários.
-        fd = os.open(CONFIG_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with open(fd, "w", encoding="utf-8") as file:
             json.dump(asdict(self), file, indent=2, ensure_ascii=False)
-        os.chmod(CONFIG_FILE, 0o600)
+        temp.replace(CONFIG_FILE)  # troca de uma vez: uma queda no meio não apaga a config

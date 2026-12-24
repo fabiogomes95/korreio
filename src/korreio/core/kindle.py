@@ -17,7 +17,7 @@ from . import config as cfgmod
 from . import proc
 from .config import Config
 
-MAX_NAME = 120
+MAX_NAME = 200  # em bytes; o limite do sistema de arquivos é 255, já com extensão e ".part"
 
 
 class KindleOffline(proc.ToolError):
@@ -27,7 +27,8 @@ class KindleOffline(proc.ToolError):
 
 def sanitize(name: str) -> str:
     name = re.sub(r'[:?*"<>|\\/\x00-\x1f]', "", name)
-    return re.sub(r"\s+", " ", name)[:MAX_NAME].strip(" .")
+    name = re.sub(r"\s+", " ", name).strip()
+    return name.encode()[:MAX_NAME].decode(errors="ignore").strip(" .")
 
 
 # ----------------------------- rede -----------------------------
@@ -135,9 +136,11 @@ def send(path: Path, cfg: Config) -> None:
     data = path.read_bytes()
     part, final = _remote(cfg, path.name + ".part"), _remote(cfg, path.name)
     folder = shlex.quote(cfg.kindle_dir)
-    received = _run(cfg, f"mkdir -p {folder} && cat > {part} && wc -c < {part}",
-                    stdin=data, timeout=300)
+    # Falhou no meio (sem espaço, por exemplo): não deixa o pedaço ocupando o Kindle.
+    received = _run(cfg, f"mkdir -p {folder} && cat > {part} && wc -c < {part} "
+                         f"|| {{ rm -f {part}; exit 1; }}", stdin=data, timeout=300)
     if received.strip() != str(len(data)).encode():
+        _run(cfg, f"rm -f {part}")
         raise proc.ToolError("O arquivo chegou incompleto no Kindle. Tente de novo.")
     _run(cfg, f"mv -f {part} {final} && sync")
 

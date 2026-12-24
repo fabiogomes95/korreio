@@ -9,6 +9,7 @@ import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from pathlib import Path
+from subprocess import TimeoutExpired
 
 from . import calibre, convert, covers, kindle, metadata, proc, search, usb
 from .config import Config
@@ -112,7 +113,7 @@ def _in_library(book: Book, cfg: Config) -> bool:
         return False
     try:
         return calibre.find_id(book.chosen, cfg.calibre_library) is not None
-    except proc.ToolError:
+    except (proc.ToolError, TimeoutExpired):
         return False  # Calibre aberto: o envio confere de novo
 
 
@@ -139,9 +140,11 @@ def plan(books: list[Book], cfg: Config, to_calibre: bool, to_kindle: bool) -> l
         names = [file_name(b, cable.book_format if cable and b.fmt == "epub" else "")
                  for b in books]
         present = usb.existing(names, cable) if cable else kindle.existing(names, cfg)
-        for i, (delivery, name) in enumerate(zip(deliveries, names)):
+        earlier: set[str] = set()  # o disco do Kindle não diferencia maiúsculas
+        for delivery, name in zip(deliveries, names):
             delivery.usb, delivery.kindle_name = cable, name
-            delivery.on_kindle = name in present or name in names[:i]
+            delivery.on_kindle = name in present or name.casefold() in earlier
+            earlier.add(name.casefold())
     for delivery in deliveries:
         if delivery.to_calibre:
             delivery.calibre_id = calibre.find_id(delivery.book.chosen, cfg.calibre_library)
@@ -186,6 +189,8 @@ def deliver(delivery: Delivery, cfg: Config) -> None:
 
 
 def describe(error: Exception) -> str:
+    if isinstance(error, TimeoutExpired):
+        return "Demorou demais e foi interrompido. Tente de novo."
     return str(error) if isinstance(error, proc.ToolError) else f"Erro inesperado: {error}"
 
 

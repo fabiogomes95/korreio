@@ -259,6 +259,7 @@ class MainWindow(QMainWindow):
         else:
             book.set_status(Status.READY)
             self.send([book])
+            self.refresh()
 
     def _work_on(self, book: Book, step) -> None:
         book.set_status(Status.QUEUED)
@@ -283,10 +284,14 @@ class MainWindow(QMainWindow):
         if book is None or not book.is_editable:
             return
         self.review.covers.search.setEnabled(False)
+        previous = book.suggested.cover_path
 
         def done(changed: bool) -> None:
+            if changed and previous and book.chosen.cover_path == previous:
+                book.chosen.cover_path = book.suggested.cover_path  # já usava a sugerida
             if book is self.queue.current_book():
-                self.review.load(book)
+                self.review.load_covers()
+                self.review.refresh()
             if not changed:
                 self.notice.show_message("Nenhuma outra capa encontrada para este livro.")
         self.tasks.run("status", lambda: self.engine.next_cover(book), done,

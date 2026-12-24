@@ -51,8 +51,11 @@ def from_opf(xml: bytes) -> Metadata:
     t = root.find(f".//{DC}title")
     if t is not None and t.text:
         meta.title = t.text.strip()
+    # No EPUB 3 o papel (autor, ilustrador, tradutor) vem num <meta refines="#id">.
+    roles = {m.get("refines", "").lstrip("#"): (m.text or "").strip()
+             for m in root.iter(f"{OPF}meta") if m.get("property") == "role"}
     creators = [c.text.strip() for c in root.findall(f".//{DC}creator")
-                if c.text and c.get(f"{OPF}role", "aut") == "aut"]
+                if c.text and (c.get(f"{OPF}role") or roles.get(c.get("id", "")) or "aut") == "aut"]
     meta.authors = " & ".join(creators)
     d = root.find(f".//{DC}description")
     if d is not None and d.text:

@@ -61,6 +61,7 @@ class CoverPicker(QWidget):
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(20)
+        self._chosen: str | None = None
         self.current = _Option("Atual")
         self.suggested = _Option("Sugerida")
         self.group = QButtonGroup(self)
@@ -74,6 +75,7 @@ class CoverPicker(QWidget):
         lay.addStretch(1)
 
     def load(self, chosen: str | None, current: str | None, suggested: str | None) -> None:
+        self._chosen = chosen
         self.current.load(current, "Sem capa")
         self.suggested.load(suggested, "Nada encontrado")
         self.group.setExclusive(False)
@@ -92,4 +94,5 @@ class CoverPicker(QWidget):
         for option in (self.current, self.suggested):
             if option.radio.isChecked():
                 return option.path
-        return None
+        # Nenhuma marcada: a escolhida é uma sugestão anterior, que saiu da tela.
+        return self._chosen

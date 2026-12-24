@@ -108,7 +108,7 @@ class ReviewPane(QWidget):
         new_book = book is not self._book
         self._book = book
         cho, cur, sug = book.chosen, book.current, book.suggested
-        self.covers.load(cho.cover_path, cur.cover_path, sug.cover_path)
+        self.load_covers()
         for row, keys in ((self.f_title, ("title",)), (self.f_authors, ("authors",)),
                           (self.f_series, ("series", "series_index")),
                           (self.f_comments, ("comments",))):
@@ -116,6 +116,12 @@ class ReviewPane(QWidget):
         self.refresh()
         if new_book:
             self.scroll.verticalScrollBar().setValue(0)
+
+    def load_covers(self) -> None:
+        """Só as capas, para não mexer no cursor de quem está digitando."""
+        if self._book is not None:
+            self.covers.load(*(m.cover_path for m in (
+                self._book.chosen, self._book.current, self._book.suggested)))
 
     def refresh(self) -> None:
         """Atualiza o que depende do estado, sem mexer no que está sendo digitado."""
