@@ -1,7 +1,7 @@
 [project]
 name = "korreio"
 version = "0.1.0"
-description = "Prepara e envia livros pro Kindle (KOReader)"
+description = "Arruma título, autor, capa e sinopse dos livros e manda para o Kindle"
 requires-python = ">=3.11"
 license = "GPL-3.0-only"
 readme = "README.md"
